@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix Global Top 10 | 2021-2026</title>
+  <meta name="description" content="Visualisasi data penayangan global Netflix Tudum Top 10 2021-2026 di 94 negara." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=24" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead fade-in">
+      <div class="masthead-top">
+        <div class="title-block">
+          <h1><span class="brand-word">NETFLIX</span> Global Top 10</h1>
+          <p class="subtitle">Data penayangan resmi 2021-2026 di 94 negara.</p>
+        </div>
+      </div>
+
+      <div class="filter-ribbon" role="region" aria-label="Filter aktif">
+        <div class="ribbon-left">
+          <button type="button" id="filterTriggerBtn" class="filter-trigger" aria-expanded="false" aria-controls="filterPanel">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 4.25H13.5M4.75 8H11.25M6.75 11.75H9.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span>Filter</span>
+            <span id="filterCountBadge" class="filter-badge" hidden>0</span>
+          </button>
+
+          <div id="activeFilterChips" class="active-chips" aria-live="polite"></div>
+
+          <button type="button" id="ribbonResetBtn" class="ribbon-reset" hidden>Reset</button>
+        </div>
+
+        <div class="ribbon-right">
+          <button type="button" id="quickPlayBtn" class="play-btn" aria-pressed="false" aria-label="Putar atau jeda timeline 2021-2026" title="Putar timeline 2021-2026">
+            <svg class="play-svg" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+              <path d="M2.8 1.8L10 6L2.8 10.2V1.8Z" />
+            </svg>
+            <svg class="pause-svg" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" hidden>
+              <rect x="2.2" y="1.8" width="2.6" height="8.4" rx="0.6" />
+              <rect x="7.2" y="1.8" width="2.6" height="8.4" rx="0.6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="filterBackdrop" class="filter-backdrop" hidden></div>
+    <div id="filterPanel" class="filter-panel" role="dialog" aria-modal="false" aria-label="Pengaturan filter" hidden>
+      <div class="drawer-handle" aria-hidden="true"><span></span></div>
+      <div class="fp-head">
+        <strong>Filter Data</strong>
+        <button type="button" id="filterCloseBtn" class="fp-close" aria-label="Tutup filter">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="fp-body">
+        <div class="control-group">
+          <label for="countrySelect">Negara</label>
+          <select id="countrySelect" aria-label="Pilih negara atau global">
+            <option value="All">Global (94 negara)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Format</span>
+          <div class="segmented segmented-full" role="group" aria-label="Filter format">
+            <button type="button" class="seg-btn active" data-format="All" aria-pressed="true">Semua</button>
+            <button type="button" class="seg-btn" data-format="Film" aria-pressed="false">Film</button>
+            <button type="button" class="seg-btn" data-format="TV" aria-pressed="false">Serial TV</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="langControlGroup">
+          <span class="control-label">Bahasa</span>
+          <div class="segmented segmented-full" role="group" aria-label="Filter bahasa">
+            <button type="button" class="seg-btn active" data-lang="All" aria-pressed="true">Semua</button>
+            <button type="button" class="seg-btn" data-lang="English" aria-pressed="false">English</button>
+            <button type="button" class="seg-btn" data-lang="Non-English" aria-pressed="false">Non-English</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Periode</span>
+          <div class="timeline-controls">
+            <div class="year-scrubber year-scrubber-full" role="group" aria-label="Pilih periode tahun">
+              <button type="button" class="yr-step active" data-yr-step="All">Semua</button>
+              <button type="button" class="yr-step" data-yr-step="2021">21</button>
+              <button type="button" class="yr-step" data-yr-step="2022">22</button>
+              <button type="button" class="yr-step" data-yr-step="2023">23</button>
+              <button type="button" class="yr-step" data-yr-step="2024">24</button>
+              <button type="button" class="yr-step" data-yr-step="2025">25</button>
+              <button type="button" class="yr-step" data-yr-step="2026">26</button>
+            </div>
+            <button type="button" id="timelinePlayBtn" class="play-btn" aria-pressed="false" aria-label="Putar atau jeda timeline" title="Putar atau jeda timeline">
+              <svg class="play-svg" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <path d="M2.8 1.8L10 6L2.8 10.2V1.8Z" />
+              </svg>
+              <svg class="pause-svg" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" hidden>
+                <rect x="2.2" y="1.8" width="2.6" height="8.4" rx="0.6" />
+                <rect x="7.2" y="1.8" width="2.6" height="8.4" rx="0.6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fp-foot">
+        <button type="button" id="resetFilters" class="mini-btn">Reset</button>
+        <button type="button" id="filterDoneBtn" class="fp-apply">Selesai</button>
+      </div>
+    </div>
+
+    <section class="kpi-showcase fade-in" aria-label="Ringkasan metrik utama">
+      <div class="kpi-spotlight">
+        <div class="kpi-top-row">
+          <span class="kpi-label" id="kpiHeroLabel">Total Jam Tayang Top 10</span>
+          <span class="kpi-scope-chip" id="kpiScopeChip">Global</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-number kpi-hero-num" id="kpiHours">0</span>
+          <span class="kpi-unit" id="kpiHoursUnit">miliar jam</span>
+        </div>
+        <div class="split-meter" aria-hidden="true">
+          <span class="split-movie" id="kpiSplitFilm" style="width: 29.7%"></span>
+          <span class="split-tv" id="kpiSplitTv" style="width: 70.3%"></span>
+        </div>
+        <div class="kpi-meta" id="kpiHoursMeta"></div>
+      </div>
+
+      <div class="kpi-cards">
+        <div class="kpi-card">
+          <div class="kpi-top-row">
+            <span class="kpi-label" id="kpiCard1Label">Porsi Non-English</span>
+            <span class="kpi-tag tag-gold" id="kpiCard1Tag">Bahasa</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-number" id="kpiNonEng">0</span>
+            <span class="kpi-unit" id="kpiCard1Unit">%</span>
+          </div>
+          <div class="kpi-meta" id="kpiNonEngMeta"></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top-row">
+            <span class="kpi-label" id="kpiCard2Label">Rata-Rata Mingguan</span>
+            <span class="kpi-tag" id="kpiCard2Tag">Mingguan</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-number" id="kpiWeeklyAvg">0</span>
+            <span class="kpi-unit" id="kpiCard2Unit">juta jam</span>
+          </div>
+          <div class="kpi-meta" id="kpiWeeklyMeta"></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top-row">
+            <span class="kpi-label" id="kpiCard3Label">Judul Unik</span>
+            <span class="kpi-tag" id="kpiCard3Tag">Katalog</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-number" id="kpiUnique">0</span>
+            <span class="kpi-unit" id="kpiCard3Unit">judul</span>
+          </div>
+          <div class="kpi-meta" id="kpiUniqueMeta"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="dashboard-grid">
+      <article class="panel span-8 fade-in">
+        <div class="panel-header">
+          <h2 id="lineTitle">Tren Jam Tayang Global 2021-2026</h2>
+          <div class="segmented" id="lineGroupSeg" role="group" aria-label="Pengelompokan tren">
+            <button type="button" class="seg-btn active" data-line-group="format" aria-pressed="true">Film vs TV</button>
+            <button type="button" class="seg-btn" data-line-group="lang" aria-pressed="false">Bahasa</button>
+          </div>
+        </div>
+        <div class="chart-box chart-tall">
+          <canvas id="trendLineChart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel span-4 fade-in">
+        <div class="panel-header">
+          <h2 id="doughnutTitle">Bauran Kategori</h2>
+        </div>
+        <div class="chart-box chart-doughnut">
+          <canvas id="categoryDoughnutChart"></canvas>
+          <div class="doughnut-center" aria-hidden="true">
+            <span class="doughnut-big" id="doughnutCenterVal">-</span>
+            <span class="doughnut-sub" id="doughnutCenterSub">TV</span>
+          </div>
+        </div>
+        <dl class="mix-list" id="doughnutBreakdown"></dl>
+      </article>
+
+      <article class="panel span-12 globe-panel fade-in">
+        <div class="panel-header">
+          <h2 id="globeTitle">Peta 3D Global</h2>
+          <div class="globe-header-actions">
+            <div class="segmented" role="group" aria-label="Mode bola dunia">
+              <button type="button" class="seg-btn active" data-globe-view="pillars" aria-pressed="true">Pilar</button>
+              <button type="button" class="seg-btn" data-globe-view="waves" aria-pressed="false">Gelombang Hit</button>
+              <button type="button" class="seg-btn" data-globe-view="exports" aria-pressed="false">Ekspor</button>
+            </div>
+            <div class="segmented" id="globeMetricGroup" role="group" aria-label="Metrik pilar">
+              <button type="button" class="seg-btn active" data-globe-metric="weeks" aria-pressed="true">Rekor</button>
+              <button type="button" class="seg-btn" data-globe-metric="unique" aria-pressed="false">Judul</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="globe-layout">
+          <div class="globe-stage" id="globeStage">
+            <div class="globe-canvas-wrap" id="globeCanvasWrap" role="img" aria-label="Bola dunia 3D interaktif 94 negara"></div>
+            <div class="globe-hint" id="globeHint">Seret putar / klik negara</div>
+            <div class="globe-zoom" aria-label="Kontrol kamera bola dunia">
+              <button type="button" id="globeSpinToggle" aria-pressed="true" aria-label="Jeda atau putar bola dunia" title="Jeda atau putar">
+                <svg id="spinPauseSvg" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                  <rect x="2.4" y="2" width="2.4" height="8" rx="0.5" />
+                  <rect x="7.2" y="2" width="2.4" height="8" rx="0.5" />
+                </svg>
+                <svg id="spinPlaySvg" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" hidden>
+                  <path d="M3 2L10 6L3 10V2Z" />
+                </svg>
+              </button>
+              <button type="button" id="globeZoomIn" aria-label="Perbesar">+</button>
+              <button type="button" id="globeZoomOut" aria-label="Perkecil">-</button>
+            </div>
+            <div class="globe-legend" id="globeLegend" aria-hidden="true">
+              <span><i class="g-dot g-tv"></i>TV</span>
+              <span><i class="g-dot g-film"></i>Film</span>
+              <span><i class="g-dot g-sel"></i>Dipilih</span>
+            </div>
+            <div class="globe-tooltip" id="globeTooltip" hidden></div>
+          </div>
+
+          <aside class="globe-dossier" aria-label="Detail negara, gelombang hit, atau ekspor">
+            <div id="pillarDossierView" class="dossier-view">
+              <div class="dossier-head dossier-head-top">
+                <div class="dossier-title-row">
+                  <img id="dossierFlag" class="dossier-flag" src="" alt="" width="28" height="20" hidden />
+                  <div>
+                    <h3 id="dossierCountry">Global</h3>
+                    <div class="dossier-coords mono" id="dossierCoords">94 negara</div>
+                  </div>
+                </div>
+                <span class="kpi-scope-chip" id="dossierScope">2021-2026</span>
+              </div>
+
+              <div class="dossier-stats">
+                <div class="d-stat">
+                  <span class="d-label">Judul Unik</span>
+                  <span class="d-val mono" id="dossierUnique">0</span>
+                </div>
+                <div class="d-stat">
+                  <span class="d-label">Rekor</span>
+                  <span class="d-val mono" id="dossierMaxWeeks">0 minggu</span>
+                </div>
+              </div>
+
+              <div class="dossier-list-title" id="dossierListTitle">Top 5 Global</div>
+              <ol class="dossier-list" id="dossierList"></ol>
+            </div>
+
+            <div id="waveDossierView" class="dossier-view" hidden>
+              <div class="wave-group-label" id="waveListLabel">Hit Global</div>
+              <div class="quick-countries" id="waveChips" role="group" aria-label="Pilih judul"></div>
+
+              <div class="wave-hero-card">
+                <div class="poster-box poster-md" id="wavePosterBox"></div>
+                <div class="wave-hero-info">
+                  <div class="wave-hero-top">
+                    <h3 id="waveTitle">Squid Game</h3>
+                    <span class="kpi-scope-chip" id="waveYearChip">2025</span>
+                  </div>
+                  <div class="dossier-coords" id="waveOriginText">Asal Korea Selatan</div>
+                  <div class="dossier-stats wave-stats">
+                    <div class="d-stat">
+                      <span class="d-label">Top 10</span>
+                      <span class="d-val mono" id="waveReach">94/94</span>
+                    </div>
+                    <div class="d-stat">
+                      <span class="d-label">Peringkat #1</span>
+                      <span class="d-val mono" id="waveRank1">94 negara</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="reach-bar-block" id="waveReachBlock" tabindex="0" aria-describedby="waveReachPopover">
+                <div class="reach-bar-head">
+                  <span id="waveReachLabel">Jangkauan Global</span>
+                  <strong id="waveReachPct">100%</strong>
+                </div>
+                <div class="reach-track" id="waveReachTrack">
+                  <span class="reach-fill-r1" id="waveBarR1" data-seg="r1" style="width: 100%"></span>
+                  <span class="reach-fill-t10" id="waveBarT10" data-seg="t10" style="width: 0%"></span>
+                </div>
+                <div class="reach-popover" id="waveReachPopover" role="tooltip" hidden></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <div id="titleSpotlightBar" class="spotlight-bar span-12" hidden role="region" aria-label="Detail judul terpilih">
+        <div class="spotlight-main">
+          <div class="poster-box poster-sm" id="spotPosterBox"></div>
+          <div class="spotlight-copy">
+            <div class="spot-head-row">
+              <span class="type-pill movie" id="spotPill">Film</span>
+              <strong class="spot-title" id="spotTitle">Judul</strong>
+            </div>
+            <div class="spot-metrics" id="spotMetrics"></div>
+          </div>
+        </div>
+        <button type="button" id="spotCloseBtn" class="mini-btn">Tutup</button>
+      </div>
+
+      <article class="panel span-6 fade-in">
+        <div class="panel-header">
+          <h2 id="barTitle">Top 12 Judul</h2>
+          <div class="segmented" id="barMetricSeg" role="group" aria-label="Metrik peringkat">
+            <button type="button" class="seg-btn active" data-bar-metric="hours" aria-pressed="true">Jam Tayang</button>
+            <button type="button" class="seg-btn" data-bar-metric="views" aria-pressed="false">Views</button>
+          </div>
+        </div>
+        <div class="chart-box chart-medium">
+          <canvas id="topTitlesBarChart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel span-6 fade-in">
+        <div class="panel-header">
+          <h2 id="scatterTitle">Minggu Top 10 vs Jam Tayang</h2>
+          <div class="segmented" id="scatterModeSeg" role="group" aria-label="Mode scatter">
+            <button type="button" class="seg-btn active" data-scatter-mode="longevity" aria-pressed="true">Minggu vs Jam</button>
+            <button type="button" class="seg-btn" data-scatter-mode="runtime" aria-pressed="false">Durasi vs Views</button>
+          </div>
+        </div>
+        <div class="chart-box chart-medium">
+          <canvas id="performanceScatterChart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel span-12 fade-in">
+        <div class="panel-header table-header">
+          <h2 id="tableHeading">Peringkat Judul Top 10</h2>
+          <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5" />
+              <path d="M10.75 10.75L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="titleSearch" placeholder="Cari judul..." aria-label="Cari judul" />
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr id="tableHeadRow">
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th class="num">Tahun</th>
+                <th class="num">Terbaik</th>
+                <th class="num">Minggu Top 10</th>
+                <th class="num">Jam Tayang</th>
+                <th class="num">Views</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer fade-in">
+      <div class="footer-left">
+        Sumber:
+        <a href="https://www.netflix.com/tudum/top10" target="_blank" rel="noopener noreferrer">Netflix Tudum Top 10</a>,
+        <a href="https://www.netflix.com/tudum/top10/data/all-weeks-global.tsv" target="_blank" rel="noopener noreferrer">all-weeks-global.tsv</a>,
+        <a href="https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv" target="_blank" rel="noopener noreferrer">all-weeks-countries.tsv</a>
+      </div>
+      <div class="footer-right">
+        <span class="mono">4 Jul 2021</span> s.d. <span class="mono">20 Des 2026</span>, proyek akademik non-afiliasi
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="app.js?v=24"></script>
+</body>
+</html>
